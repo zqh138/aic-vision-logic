@@ -1,0 +1,85 @@
+{ CustomGroupDefinition('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24', '默认值') }
+{ CustomGroupDefinition('971398c9-e054-4349-a1d9-e00a1840c9f4', '系统变量') }
+{ CustomGroupDefinition('27c2c7ea-4374-4dbb-9534-fd2b420e7007', 'AXIS') }
+{ CustomGroupDefinition('1ba5fcbb-9931-4381-8062-ebb320d5c7af', 'RemoteIO') }
+
+VAR_GLOBAL
+    MODE : OPMode { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('9db2cde2-d71c-4705-a12e-5e642bb34fef')};
+    ABC1001 : UDT_ALARM_TRANSFER { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('e6144cd1-0bfc-40d0-8fa7-f5032e3905ef')};
+    G_udtAlarmStatistics : UDT_ALARM_STATISTICS { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('51a6b591-3939-4cfa-9b96-8b924a510a07')};
+    Page : INT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('b53890ac-e8ea-49ab-b4f9-33366f816b7b')};
+    Rsc_xExecute : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24'), OPC } {Id('728c044a-a5d8-48a0-a02a-42471422d9d2')}; (*相机拍照*)
+    FULL : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24'), OPC } {Id('40e06c73-bc08-4ca4-8b9f-ed4620d332d7')}; (*仓库满*)
+    Camera : Cam { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24'), OPC } {Id('40a041ec-8faf-4e46-9d40-ed473831066f')};
+    tSTEP : INT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24'), OPC } {Id('0a421f7e-aeb3-4d90-a2d4-98e2c70a9ad8')};
+    tESTOP : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('50a5408c-59f5-4362-b4f3-fbada5e84745')};
+    PND_S1_PLC_RUN : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('84723f86-7202-4855-bfac-d5b49dd6920f')}; (*上级控制器处于RUN状态*)
+    PND_S1_VALID_DATA_CYCLE : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('319f897b-aef7-4673-a10d-8d3ae794fae0')}; (*连接至PROFINET控制器*)
+    PND_S1_OUTPUT_STATUS_GOOD : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('834b9956-bdf5-4fe6-bbf4-4b50065e7496')}; (*上级控制器的IOP状态 *)
+    PND_S1_INPUT_STATUS_GOOD : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('13f5f90a-bc45-4995-bc59-d4a419497398')}; (*上级控制器的IOC状态 *)
+    PND_S1_DATA_LENGTH : WORD { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('b71e0b54-cb39-4347-9449-0fb50d529c3e')}; (*过程数据长度*)
+    PND_S1_OUTPUTS : PND_IO_512 { SystemVariable, Origin('epd056'), Assignable(IsWritable := True), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('8131fac8-1a39-4073-91b1-88c723d1f42f')}; (*输出过程数据*)
+    PND_S1_INPUTS : PND_IO_512 { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('839da318-3869-454b-b803-8e0f42a8cf9b')}; (*输入过程数据*)
+    PND_IO_DRIVEN_BY_PLC : INT { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('8a0aa9bb-13c3-4d8e-a3c7-c28fb8b3b0b2')}; (*Information on applicative system redundancy of the PN Device instance*)
+    ESM_DATA : ESM_DAT { SystemVariable, Origin('epd100'), Assignable(IsWritable := True), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('c91d69ce-c947-4063-ae5b-7c6aafa186ef')}; (*任务运行时和信息异常*)
+    RTC : RTC_TYPE { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('456b8ca7-27be-45dc-a075-c7ba15741ea4')}; (*系统时间（实时时钟）*)
+    DEVICE_STATE : DEVICE_STATE_TYPE { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('6b938b44-0825-429b-bad2-db475ce276d1')}; (*设备利用率*)
+    USER_PARTITION : PARTITION_INFO { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('ae3fad25-2d0d-4418-8980-e0702adfd419')}; (*Load of the user partition*)
+    PNIO_SYSTEM_BF : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('54c3670a-b833-4668-b526-b2d386df4b94')}; (*没有连接到设备（总线故障）*)
+    PNIO_SYSTEM_SF : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('0908c276-ba74-43ee-8663-eacc0321622c')}; (*设备上的诊断报警（系统故障）*)
+    PNIO_MAINTENANCE_DEMANDED : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('e8a83d20-e3a0-4f22-a8a3-894942f21123')}; (*设备需要维护（高优先级）*)
+    PNIO_MAINTENANCE_REQUIRED : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('a8fbfc84-34e4-4ece-addb-2fe14dbe5fe3')}; (*设备的维护请求（低优先级）*)
+    PNIO_CONFIG_STATUS : WORD { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('845d0ab2-31b9-46bc-adb5-9b82f90b8628')}; (*Profinet控制器状态*)
+    PNIO_CONFIG_STATUS_ACTIVE : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('bf27c548-5b90-4930-90c0-5f28c49e48ce')}; (*已载入配置*)
+    PNIO_CONFIG_STATUS_READY : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('806991f8-a9ed-433f-a7e3-6d6d84fe733a')}; (*控制器已初始化*)
+    PNIO_CONFIG_STATUS_CFG_FAULT : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('e8159d81-6136-48b8-a8c6-174e0434d452')}; (*配置错误*)
+    PNIO_FORCE_FAILSAFE : BOOL { SystemVariable, Origin('epd145'), Assignable(IsWritable := True), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('c8239244-4b8f-4958-81d3-30b88a143ef1')}; (*提示将所有设备设置为其替代值*)
+    IP_ACTIVE_SOCKETS AT %MW1.30000 : UINT { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('15dd591f-2627-4402-9157-aa895234051e')}; (*由TCP_SOCKET/UDP_SOCKET打开的插座数目*)
+    TLS_ACTIVE_SOCKETS AT %MW1.30100 : UINT { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('254db665-e9ad-4bd9-83a8-9c49f272527f')}; (*由TLS_SOCKET打开的插座数目*)
+    HMI_STATUS2 : HMI_STATUS_TYPE2 { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('2d0c67f0-855e-41ab-9803-fb9e111b540c')}; (*有关连接的客户端的信息*)
+    HMI_CONTROL : HMI_CONTROL_TYPE { SystemVariable, Origin('epd151'), Assignable(IsWritable := True), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('60e00c6f-9823-426a-935e-ecbe9bbb1e21')}; (*控制连接的客户端*)
+    ALARM_PROGRAM_STATUS : ALARM_PROGRAMS_STATUS_TYPE { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('5e6cc94a-bab4-4249-8fa0-a1d46a53c6d9')};
+    PLC_CRC_PRJ AT %ML1.10000 : ULINT { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('6337de44-e38e-4e31-b257-317697865c8b')}; (*项目非安全相关部件的CRC*)
+    PLC_STATE : PLC_STATE_TYPE { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('9d4107a2-9bd8-46e2-8773-8ccf2ee0beea')};
+    X_PDI : ARR_B_0_23_PD_Tele111 { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('190e9f83-f748-4ce6-ba1f-df6e5c5f5990')};
+    X_PDO : ARR_B_0_23_PD_Tele111 { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('23b10c67-5a34-4fbc-8d26-16859e17d3b7')};
+    Y_PDI : ARR_B_0_23_PD_Tele111 { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('39a79cfd-542d-4d79-bf1e-07dbe6e8888a')};
+    Z_PDI : ARR_B_0_23_PD_Tele111 { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('163e6a35-6f27-4457-946f-ed84e1693c3a')};
+    Y_PDO : ARR_B_0_23_PD_Tele111 { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('40258d3e-0ca2-4561-8ef3-9cec195a22c5')};
+    Z_PDO : ARR_B_0_23_PD_Tele111 { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('9f815f77-dcf3-40ac-adbc-98f311b58885')};
+    Dev_StateX : BYTE { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('cf5bf013-b0d6-45f0-a0fe-5b19682179cd')};
+    Dev_StateY : BYTE { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('503cbc53-059f-4e68-aef1-f3ec5d52971e')};
+    Dev_StateZ : BYTE { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('83583104-d981-433a-a965-27e33098cc4e')};
+    Axis_Ready : BOOL { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('0949a591-76ab-4671-a4d6-a2e4e0b6be4c')};
+    Axis_Reset : BOOL { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('5ec98b33-7603-4965-9c09-96e6920ab6c6')};
+    stStateAxis : arrAixsSt { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('41ea075d-51c6-4425-8fc3-e24db6b21c2f')}; (*XYZ*)
+    stControlAxis : arrAxisControl { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('f19ebfc7-029b-4dec-be9a-7873db4b05f4')}; (*XYZ*)
+    Position : INT { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('c1bdc67b-acfa-477f-bcda-08fee301a971')}; (*伺服位置号*)
+END_VAR
+
+VAR_GLOBAL RETAIN
+    ServoPos : arrAxisPos := [1(), [DINT#-21000, 3(DINT#4600), 3(DINT#-2000), 3(DINT#-8600), 3(DINT#-15200), 8()], [DINT#2500, 12(DINT#-11420), 8()], [DINT#-18200, DINT#5600, DINT#-6500, DINT#-18500, DINT#5600, DINT#-6500, DINT#-18500, DINT#5600, DINT#-6500, DINT#-18500, DINT#5600, DINT#-6500, DINT#-18500, 8()]] { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('e7e2a631-f6d2-4618-a04d-1358d599768f')};
+END_VAR
+
+VAR_GLOBAL
+    PB : BOOL := TRUE { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('424d7a96-2f0e-4ad2-8e7d-ab0627a8f192')};
+    xCV_WtErr : BOOL { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('5d993821-0650-4038-b09d-c8b814adecfa')};
+    xCV_RdErr : BOOL { CustomGroupReference('27c2c7ea-4374-4dbb-9534-fd2b420e7007') } {Id('e842781b-b1af-4f03-9329-b6cf322671ac')};
+    E_xPosLimit : BOOL { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('b9fdc0c6-cf3a-45e2-af8e-8fce65e8b769')}; (*正限位*)
+    E_xNegLimit : BOOL { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('4e0fe269-e6d3-4817-a67e-b137c4e37e93')}; (*负限位*)
+    E_xZero : BOOL { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('acf62b27-33c9-4896-834f-dcd5251cf0c2')}; (*零位*)
+    E_yPosLimit : BOOL { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('4ab0d578-271a-42c8-8580-4194dfae1e2e')};
+    E_yNegLimit : BOOL { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('aef90db3-3f25-47ff-9291-c188f6c3aeee')};
+    E_yZero : BOOL { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('8ea8860a-72a3-43ee-a85a-21d3fb02f263')};
+    E_zPosLimit : BOOL { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('29ad17e3-41c9-494d-8a7c-ce8ae28d3912')};
+    E_zNegLimit : BOOL { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('b35fa924-7317-4c3d-972c-fefbc4922219')};
+    E_zZero : BOOL { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('c141d0e9-1943-4bf3-855a-d4fb485783d6')};
+    E_Detection : BOOL { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('46885d6b-5c35-433f-abad-0935b046da1e')}; (*拍照检测*)
+    E_Start : BOOL { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('88fccc81-0ca3-4adc-b77a-41622ab59f64')};
+    E_Stop : BOOL { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('33648089-832a-44b9-989c-6a76bd7b0c61')};
+    E_Reset : BOOL { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('8a512449-49a7-4c89-9d9d-ff9fe09c9548')};
+    E_ESTOP : BOOL { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('d947119a-d3f6-4784-9266-1d8c9444f4cd')};
+    A_Magnet : BOOL { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('affd01e7-b797-4733-9605-5aed8b91d315')}; (*吸铁石*)
+    Dev_StateRIO : BYTE { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('a0069d1e-a04f-4a01-9c46-1422663e354d')};
+    A_gLED : BOOL { CustomGroupReference('1ba5fcbb-9931-4381-8062-ebb320d5c7af') } {Id('f46f4d9b-9d2e-4a3a-a951-716142de5e85')}; (*启动指示*)
+END_VAR

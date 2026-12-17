@@ -1,0 +1,116 @@
+{ CustomGroupDefinition('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c', 'LOCAL') }
+{ CustomGroupDefinition('a04e0da4-75a3-431c-a769-2ffcda83b779', '') }
+
+VAR
+    SERVO_Move_AbsX : SERVO_Move_Absolute { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c') } {Id('b1c78ce7-399c-4399-8b28-004124afe665')};
+    SERVO_Move_AbsY : SERVO_Move_Absolute { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c') } {Id('26259637-8f6a-462a-9393-cb81450987d2')};
+    SERVO_Move_AbsZ : SERVO_Move_Absolute { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c') } {Id('83e50c17-43a9-4637-b6fd-2727946fff92')};
+    Message : WSTRING { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c'), EHMI } {Id('c56834ba-917f-442a-9df5-bd67063b5cc1')};
+END_VAR
+
+VAR RETAIN
+    MatState : arrInt { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c'), EHMI } {Id('3341ab7a-f32b-484d-8240-a68c13d927a3')}; (*仓库物料状态*)
+END_VAR
+
+VAR_EXTERNAL
+    MODE : OPMode { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c') } {Id('199d8645-bcfc-4501-bb52-735743cec0e8')};
+END_VAR
+
+VAR
+    LocalTime : STRING { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c') } {Id('cd4b4a38-311f-4378-a9d0-e9e312f0d5d2')}; (*本地时间*)
+    strDate : STRING { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c'), EHMI } {Id('8b44a794-bcae-4a4d-a22a-a7cb69a3df2b')}; (*读取日期*)
+    strTime : STRING { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c'), EHMI } {Id('c2c8211b-e450-4f04-8f94-726d5185eea4')}; (*读取时间*)
+    RTC_S1 : RTC_S { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c') } {Id('4c44b791-8561-4a26-83ba-3528767457a6')};
+    I : INT { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c') } {Id('cb070a55-ab55-4fc6-9d6f-a63533792184')};
+END_VAR
+
+VAR_EXTERNAL
+    Camera : Cam { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c') } {Id('3842943c-1b64-4286-8e02-4be50e2e81a1')};
+END_VAR
+
+VAR
+    Pos : INT { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c') } {Id('5ed82a86-3323-4f49-9c3b-76c6a08eb9a7')}; (*放置位置*)
+    mDelay : TON { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c') } {Id('8747a0f6-0609-4cc5-97fd-8d9b2e4d44ca')};
+    tempStep : INT { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c') } {Id('b34da85e-858b-473c-81cc-f964de69127d')};
+    TimeOut : TON { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c') } {Id('96f35795-9616-42c7-a402-58b7dba13142')};
+    HMI_XS : BOOL { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c'), EHMI } {Id('2cfa1250-d954-4617-b70d-c44cde1acd0a')}; (*拍照显示*)
+    ClearStore : BOOL { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c'), EHMI } {Id('a3ffb092-ed0b-45ab-87b5-e9c32fe8105e')}; (*一键清空仓库*)
+    Photo_Delay : TON { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c') } {Id('4df6c218-e726-49de-b4d9-cad934432b8c')};
+    DLAY : BOOL { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c') } {Id('256fb0c6-b0ad-4e3f-b4d6-802f4d654eae')};
+END_VAR
+
+VAR_EXTERNAL
+    tSTEP : INT { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c') } {Id('971bb9d7-0e6a-4204-83ce-1c1af3e4782f')};
+END_VAR
+
+VAR
+    T1 : TON { CustomGroupReference('77ac3f5d-3d10-4322-a7c4-6bbeabd36c6c') } {Id('cea247b1-a709-4715-885f-f6f21ff5c207')};
+END_VAR
+
+VAR_EXTERNAL
+    FULL : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('74a532b8-f0ca-496e-a915-4c63aeebcc87')}; (*仓库满*)
+END_VAR
+
+VAR
+    EA_Chain : AUTO_Data_Lokal { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779'), EHMI } {Id('44a1d8f3-5eb7-40f3-8a0b-7127baafb49a')};
+END_VAR
+
+VAR_EXTERNAL
+    Axis_Ready : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('9a1cfed5-433f-4681-b04f-803516c0a429')};
+    Axis_Reset : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('d19f18e3-f462-4624-a082-2d601914c93d')};
+    E_ESTOP : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('292e0a72-8c98-40f0-b6b6-d0394df7d7c5')};
+    A_Magnet : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('0505c178-779f-4b00-ac36-44b016914f2f')}; (*吸铁石*)
+    E_Start : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('e80512c4-2754-41de-b338-a9884670971c')};
+    E_Stop : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('357b1618-4b9f-4d8e-b711-7b2956928b53')};
+    E_Detection : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('f1a94c6a-a68a-4426-b57f-394bcf0d24f7')}; (*拍照检测*)
+END_VAR
+
+VAR
+    AUTO_Chain_Control1 : AUTO_Chain_Control { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('f7e15315-7ee8-4f05-add1-64226df9df0e')};
+END_VAR
+
+VAR_EXTERNAL
+    Rsc_xExecute : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('10ebc9b8-96f3-42b1-98e9-65d6ed83941b')}; (*相机拍照*)
+END_VAR
+
+VAR
+    TP1 : TP { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('268be3ae-36a8-44f2-a684-5a94d41a56d1')};
+END_VAR
+
+VAR_EXTERNAL
+    stStateAxis : arrAixsSt { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('30b3aab2-d687-4c96-9bbc-95db87dcfbf4')}; (*XYZ*)
+    stControlAxis : arrAxisControl { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('d2c763c1-284e-49e0-a004-95c5e2b6760a')}; (*XYZ*)
+    ServoPos : arrAxisPos { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('54dfbe0b-062a-443c-8acc-e9f24fbf5c0c')};
+    E_Reset : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('2686ec5f-b170-40d0-b675-28cadb65e220')};
+    tESTOP : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('a6b51c83-cd13-4a9f-b6f5-6f41b697582c')};
+    A_gLED : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('9a78b504-415e-4ccb-9ebb-294c59ed5e42')}; (*启动指示*)
+    PB : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('47564fcd-ebf9-4a14-a8b3-e1f0457dea9b')};
+END_VAR
+
+VAR
+    iType : INT { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('7491296c-89ce-4ca8-b1c6-5edd6a1ced97')}; (*产品类型*)
+    T2 : TON { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('37937d6e-327b-48f2-b797-58ecc11e919b')};
+    T3 : TON { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('fe0f9e24-2eb8-473a-84e8-078cd3b27588')};
+    TON1 : TON { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('174ea93c-5707-4cf4-bf56-e07450bf447d')};
+    FaultCode : INT { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('21ee0aad-e497-43a7-a1a2-16395c73821b')};
+    nNoSlot : INT { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('1a5a08a1-5498-44bd-a323-425f2005ae36')};
+    TON_ModelWait : TON { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('d6dfdd11-5d94-4e73-98c0-7adf24dd01bd')};
+    TON_XSafe : TON { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('58984df2-fbdd-4c71-afe7-c942c24ac0cb')};
+    R_TRIG_Clear : R_TRIG { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('ede35b63-0d91-44e3-8f12-ce4281e83142')};
+    xCamReadyCheckEnable : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('a1a48cb2-969c-428c-8630-44e8601a2bd0')};
+    xCamReadyTimeout : TIME := TIME#30s { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('1808f71d-da1d-42ed-9bf5-d4d54ebd99eb')};
+    TON_CamReady : TON { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('300f767a-2340-4a4a-91e3-3d3946e3fda3')};
+    xInitXSafeCheckEnable : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('06ae9d7f-624f-4dbc-ad31-9bf0a5e7582c')};
+    xServoStepTimeoutEnable : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('43a62487-aae1-4c76-a381-f20c6f02de7c')};
+    xServoStepTimeout : TIME := TIME#30s { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('8c5592d1-fde7-488b-bfc8-99614fc9eeb8')};
+    TON_ServoWait : TON { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('e2af7e88-20b8-4358-bd40-94f4f47f2825')};
+    xWaitServoStep : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('0ce4309d-593e-452d-9527-844803dcff71')};
+    xNoTimeoutStep : INT := INT#2 { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('3f933a19-79c5-4c4f-9096-d7663e50a6f5')};
+    xDirectSlotMode : BOOL := TRUE { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('30e40a09-152c-48b1-87d7-2a70fb9097f2')}; (*TRUE=视觉直传库位1..12; FALSE=查SlotDefectMap*)
+    SlotDefectMap : arrInt { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('b3c31282-3600-4798-9d72-490a84ad2026')}; (*国赛1..12库位掩码映射表*)
+    xSlotMapInit : BOOL { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('16c81956-81db-41e8-a3f4-01ecf0e6269a')};
+    nCamRetry : INT { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('07dc1457-00a0-429f-81f3-67fc423f3c49')};
+    nCamRetryMax : INT := INT#3 { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('dd7eae13-fba8-4929-a696-ed3cdb9879d9')};
+    kSlot : INT { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('50952856-f70f-4a46-85d6-37014e2ce901')};
+    TON_CamReset : TON { CustomGroupReference('a04e0da4-75a3-431c-a769-2ffcda83b779') } {Id('8f1b4d70-8b62-4b19-8351-894135bbc13b')};
+END_VAR

@@ -1,0 +1,6 @@
+# 视觉识别服务的容器依赖（EPC1502 边缘控制器上以 Podman 脱机运行）
+#
+# 关键：用 opencv-python-headless（无 GUI 版），容器里不需要 X11/GTK，
+# 镜像更小、也不会有 "libGL.so.1 not found" 这类在无桌面环境下的典型报错。
+opencv-python-headless==4.13.0.92
+numpy==2.4.4

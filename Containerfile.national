@@ -1,0 +1,45 @@
+# 国赛视觉与 PLCnext 桥接服务镜像（Podman / Docker 通用，兼容 ARM64 EPC1502 与 x64）
+#
+# 构建（保留 HEALTHCHECK 请加 --format docker）：
+#   podman build --format docker -t national-vision:1.0 -f Containerfile.national .
+#
+# 运行模式 A（默认：TCP 50050 国赛视觉服务，对接 VirtualNext 平台 / 5001 相机）：
+#   podman run -d --name nat-vision --network host \
+#     -v /opt/vision/received_images_national:/app/received_images_national:Z \
+#     -v /opt/vision/national_slot_map.json:/app/national_slot_map.json:ro,Z \
+#     national-vision:1.0
+#
+# 运行模式 B（PLCnext 真机模式：对接 VPLCNEXT CONTROL 1000 / EPC1502）：
+#   podman run -d --name nat-bridge --network host \
+#     --entrypoint python \
+#     -v /opt/vision/national_slot_map.json:/app/national_slot_map.json:ro,Z \
+#     national-vision:1.0 -u /app/plcnext_bridge.py --backend rest --plc-ip 192.168.3.99
+
+FROM docker.io/library/python:3.12-slim
+
+COPY requirements-vision.txt /app/requirements-vision.txt
+RUN pip install --no-cache-dir -r /app/requirements-vision.txt
+
+WORKDIR /app
+COPY national_defects.py national_classifier.py national_vision_service.py plcnext_bridge.py /app/
+COPY national_slot_map.json /app/national_slot_map.json
+COPY model/national_defect_cnn.npz /app/model/national_defect_cnn.npz
+
+RUN mkdir -p /app/received_images_national
+VOLUME ["/app/received_images_national"]
+
+EXPOSE 50050
+
+ENV PLC_HOST=0.0.0.0 \
+    PLC_PORT=50050 \
+    CAM_HOST=127.0.0.1 \
+    CAM_PORT=5001 \
+    TIMEOUT=15 \
+    NAT_SLOT_MAP=/app/national_slot_map.json \
+    SAVE_DIR=/app/received_images_national \
+    PYTHONUNBUFFERED=1
+
+HEALTHCHECK --interval=30s --timeout=20s --start-period=10s --retries=3 \
+    CMD python -c "import national_classifier as nc; print(nc.load_national_model(optional=False))" || exit 1
+
+ENTRYPOINT ["python", "-u", "/app/national_vision_service.py"]

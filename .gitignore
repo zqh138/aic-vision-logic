@@ -1,0 +1,35 @@
+# macOS 旁路与系统垃圾
+._*
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# .NET 构建产物（bin/obj/.vs 共 ~40MB，dotnet build 可再生）
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+
+# 大体积可再生/归档数据（不进仓库）
+# 合成数据集（legacy/gen_dataset.py 可再生，~1.5GB）
+dataset*/
+# 容器镜像 tar（podman build 可再生，~300MB）
+交付物/
+# 视觉服务运行时图集存档（运行时自动产生）
+received_images/
+received_images_national/
+# 演练视频输出
+video_out/
+# e2e 过程文件
+e2e_out/
+# 评估报告输出
+report/
+report_*/
+# package_submission.sh 生成的提交目录树
+提交包/
+
+# 日志
+*.log

@@ -1,0 +1,27 @@
+{ CustomGroupDefinition('460c6b2a-6062-486b-b9cb-9b39ea267ee8', '') }
+
+VAR
+    image_result : udt_ImageClassify { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8') } {Id('3b31df1c-757a-4c1c-96e9-d8f10c53a1dc')};
+    chnlabel : WSTRING { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8'), EHMI } {Id('63c25239-411e-4d49-a0d2-485ebdc81a78')};
+END_VAR
+
+VAR_EXTERNAL
+    Camera : Cam { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8') } {Id('b08045a3-9618-4411-acac-29e68301b9bd')};
+    tSTEP : INT { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8') } {Id('b2c75782-4cc1-4fb3-9b64-570211b95786')};
+    Rsc_xExecute : BOOL { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8') } {Id('052452d5-2834-4cd0-a8bd-5e11069f269c')}; (*相机拍照*)
+END_VAR
+
+VAR
+    xClsShotSeen : BOOL { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8') } {Id('caa7e5f4-8452-44cb-ab69-4de667594631')};
+    xClsIndex : INT { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8') } {Id('a988220d-a6a9-475b-9367-41bbcaae6e17')};
+    xClsValid : BOOL { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8') } {Id('1a0373a7-beaa-4912-96ba-059e6817f9f6')};
+    xClsRangeCheckEnable : BOOL { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8') } {Id('0174f3ad-bb43-471a-a744-ce80bc07c615')};
+    xClsValidMin : INT { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8') } {Id('bf160d87-aec7-4b5e-8e1b-423ffa974c44')};
+    xClsValidMax : INT { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8') } {Id('b5154530-4510-4216-8798-bdc422ae9cf2')};
+    O_xClsValid : BOOL { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8') } {Id('b7cfa349-c11d-4b08-bc3a-00fd9fa21ad0')};
+    O_xClsReject : BOOL { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8') } {Id('84f2a1c7-5aca-4a8c-a163-8012f9b5564d')};
+    O_xClsNoResult : BOOL { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8') } {Id('58338c09-6c81-4723-862e-ce1324fc2e5b')};
+    O_xClsIndex : INT { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8') } {Id('76aace72-4e2b-471e-9b97-740eabe77d27')};
+    O_xClsStep : INT { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8') } {Id('904668d0-abca-466a-9c73-c759b4400d18')};
+    iMask : INT { CustomGroupReference('460c6b2a-6062-486b-b9cb-9b39ea267ee8') } {Id('c9d60026-3447-4ff3-b6d8-6676860ce834')};
+END_VAR
